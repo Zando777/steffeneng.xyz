@@ -1,0 +1,139 @@
+import { Card, CardContent } from "@/components/ui/card";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SkillBadge from "@/components/SkillBadge";
+import { Briefcase, GraduationCap, Award } from "lucide-react";
+
+const About = () => {
+  const skills = [
+    "Mechatronics",
+    "Robotics",
+    "ML Engineering",
+    "AWS",
+    "Python",
+    "C++",
+    "ROS",
+    "Embedded Systems",
+    "Computer Vision",
+    "Signal Processing",
+    "Control Systems",
+    "Automation",
+    "Data Pipelines",
+    "Full-Stack Development",
+  ];
+
+  return (
+    <div className="min-h-screen flex flex-col">
+      <Navbar />
+      
+      <main className="flex-1 container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="max-w-4xl mx-auto space-y-12">
+          {/* Header */}
+          <div className="text-center animate-fade-in">
+            <h1 className="text-4xl sm:text-5xl font-bold mb-4">
+              <span className="text-foreground">About</span>{" "}
+              <span className="text-primary">Me</span>
+            </h1>
+            <p className="text-xl text-muted-foreground">
+              Engineer, Builder, Problem Solver
+            </p>
+          </div>
+
+          {/* Professional Description */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <Award className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">Background</h2>
+              </div>
+              <p className="text-muted-foreground leading-relaxed">
+                1st Class Honours Mechatronics & Robotics graduate driven by a curiosity for challenging 
+                technical problems and a passion for building practical, elegant solutions in academia, 
+                industry, and at home. Experienced in integrating mechanical, electrical, and software 
+                systems across robotics, aerospace, and industrial automation. Thrives in fast-paced, 
+                multidisciplinary environments — from designing multi-robot navigation systems with Airbus 
+                to developing precision manufacturing test equipment from scratch. Excited by the opportunity 
+                to learn, push technical boundaries, and contribute to innovative, action-oriented teams 
+                shaping the future of technology — with a drive to harness robotics as a force for meaningful 
+                change in the world.
+              </p>
+            </CardContent>
+          </Card>
+
+          {/* Current Work */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <Briefcase className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">Current Role</h2>
+              </div>
+              <h3 className="text-xl font-semibold mb-4">Contract Algorithm Engineer</h3>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Currently working as a Contract Algorithm Engineer developing full-stack ML and AWS pipelines 
+                for MedTech startups.
+              </p>
+              <div className="space-y-3">
+                <h4 className="font-semibold text-foreground">Key Responsibilities:</h4>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Designing and deploying machine learning and data analysis pipelines supporting 
+                    clinical decision-making and surgical guidance systems.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Architecting AWS-based platforms for real-time data ingestion, processing, 
+                    and model deployment.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Building scalable infrastructure integrating ML inference, dashboards, and APIs 
+                    for robotic and embedded systems.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Developing automated data collection and labeling pipelines for sensor and 
+                    camera data analysis.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Applying signal and image processing for sensor fusion, feature extraction, 
+                    and model training — transferable to robotics.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Collaborating cross-functionally with hardware, software, and clinical teams 
+                    to ensure reliable AI integration.</span>
+                  </li>
+                  <li className="flex items-start">
+                    <span className="text-primary mr-2 mt-1">•</span>
+                    <span>Optimizing algorithms for latency and robustness in safety-critical environments.</span>
+                  </li>
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Skills & Competencies */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <GraduationCap className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">Skills & Competencies</h2>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {skills.map((skill, index) => (
+                  <SkillBadge key={index} skill={skill} />
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+      
+      <Footer />
+    </div>
+  );
+};
+
+export default About;

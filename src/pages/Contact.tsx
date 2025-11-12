@@ -110,7 +110,7 @@ const Contact = () => {
                   <h3 className="text-lg font-semibold mb-4">Connect With Me</h3>
                   <div className="space-y-4">
                     <a
-                      href="mailto:alex@example.com"
+                      href="mailto:steffen.alex777@gmail.com"
                       className="flex items-center space-x-3 text-muted-foreground hover:text-primary transition-colors group"
                     >
                       <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
@@ -118,11 +118,11 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="text-sm font-medium text-foreground">Email</div>
-                        <div className="text-sm">alex@example.com</div>
+                        <div className="text-sm">steffen.alex777@gmail.com</div>
                       </div>
                     </a>
                     <a
-                      href="https://github.com"
+                      href="https://github.com/Zando777"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center space-x-3 text-muted-foreground hover:text-primary transition-colors group"
@@ -132,11 +132,11 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="text-sm font-medium text-foreground">GitHub</div>
-                        <div className="text-sm">@alexthompson</div>
+                        <div className="text-sm">@Zando777</div>
                       </div>
                     </a>
                     <a
-                      href="https://linkedin.com"
+                      href="https://www.linkedin.com/in/alexsteffeneng"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center space-x-3 text-muted-foreground hover:text-primary transition-colors group"
@@ -146,7 +146,7 @@ const Contact = () => {
                       </div>
                       <div>
                         <div className="text-sm font-medium text-foreground">LinkedIn</div>
-                        <div className="text-sm">Alex Thompson</div>
+                        <div className="text-sm">Alex Steffen</div>
                       </div>
                     </a>
                   </div>

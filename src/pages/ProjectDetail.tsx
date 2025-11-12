@@ -2,10 +2,12 @@ import { useParams, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, Github, ExternalLink } from "lucide-react";
+import { ArrowLeft, Github, ExternalLink, Box } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getProjectById } from "@/data/projects";
+import { ModelViewer, LoadingFallback } from "@/components/ModelViewer";
+import { Suspense } from "react";
 import {
   Carousel,
   CarouselContent,
@@ -74,15 +76,20 @@ const ProjectDetail = () => {
                 </Button>
               </a>
             )}
-            {project.cadModelUrl && (
-              <a href={project.cadModelUrl} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline">
-                  View 3D Model
-                  <ExternalLink className="ml-2 h-3 w-3" />
-                </Button>
-              </a>
-            )}
           </div>
+
+          {/* 3D Model Viewer */}
+          {project.cadModelUrl && (
+            <div className="mb-8">
+              <div className="flex items-center space-x-2 mb-4">
+                <Box className="h-5 w-5 text-primary" />
+                <h2 className="text-2xl font-bold">3D Model</h2>
+              </div>
+              <Suspense fallback={<LoadingFallback />}>
+                <ModelViewer modelUrl={project.cadModelUrl} />
+              </Suspense>
+            </div>
+          )}
 
           {/* Image Carousel */}
           {project.images && project.images.length > 0 && (

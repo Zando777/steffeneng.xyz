@@ -1,8 +1,13 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SkillBadge from "@/components/SkillBadge";
-import { Briefcase, GraduationCap, Award } from "lucide-react";
+import { Briefcase, GraduationCap, Award, Heart, Download } from "lucide-react";
+import gravelCycling1 from "@/assets/hobbies/gravel-cycling-1.jpg";
+import gravelCycling2 from "@/assets/hobbies/gravel-cycling-2.jpg";
+import paragliding from "@/assets/hobbies/paragliding.jpg";
+import travel from "@/assets/hobbies/travel.jpg";
 
 const About = () => {
   const skills = [
@@ -46,7 +51,7 @@ const About = () => {
                 <Award className="h-6 w-6 text-primary" />
                 <h2 className="text-2xl font-bold">Background</h2>
               </div>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed mb-6">
                 1st Class Honours Mechatronics & Robotics graduate driven by a curiosity for challenging 
                 technical problems and a passion for building practical, elegant solutions in academia, 
                 industry, and at home. Experienced in integrating mechanical, electrical, and software 
@@ -57,6 +62,12 @@ const About = () => {
                 shaping the future of technology — with a drive to harness robotics as a force for meaningful 
                 change in the world.
               </p>
+              <Button variant="outline" className="gap-2" asChild>
+                <a href="/cv-placeholder.pdf" download>
+                  <Download className="h-4 w-4" />
+                  Download CV
+                </a>
+              </Button>
             </CardContent>
           </Card>
 
@@ -70,7 +81,7 @@ const About = () => {
               <h3 className="text-xl font-semibold mb-4">Contract Algorithm Engineer</h3>
               <p className="text-muted-foreground leading-relaxed mb-6">
                 Currently working as a Contract Algorithm Engineer developing full-stack ML and AWS pipelines 
-                for MedTech startups.
+                for MedTech start-ups.
               </p>
               <div className="space-y-3">
                 <h4 className="font-semibold text-foreground">Key Responsibilities:</h4>
@@ -92,7 +103,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Developing automated data collection and labeling pipelines for sensor and 
+                    <span>Developing automated data collection and labelling pipelines for sensor and 
                     camera data analysis.</span>
                   </li>
                   <li className="flex items-start">
@@ -107,7 +118,7 @@ const About = () => {
                   </li>
                   <li className="flex items-start">
                     <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Optimizing algorithms for latency and robustness in safety-critical environments.</span>
+                    <span>Optimising algorithms for latency and robustness in safety-critical environments.</span>
                   </li>
                 </ul>
               </div>
@@ -125,6 +136,53 @@ const About = () => {
                 {skills.map((skill, index) => (
                   <SkillBadge key={index} skill={skill} />
                 ))}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Interests & Hobbies */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <Heart className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">Interests & Hobbies</h2>
+              </div>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Beyond engineering, I'm passionate about exploring the world through travel, staying active 
+                through gravel cycling and hiking, and pushing creative boundaries with FDM 3D printing and 
+                automotive modifications. I enjoy electronic music, skateboarding, and diving deep into 
+                robotic locomotion, electronics, and embedded systems projects — always seeking new challenges 
+                and hands-on experiences.
+              </p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="aspect-square rounded-lg overflow-hidden">
+                  <img 
+                    src={gravelCycling1} 
+                    alt="Gravel cycling adventure" 
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <div className="aspect-square rounded-lg overflow-hidden">
+                  <img 
+                    src={gravelCycling2} 
+                    alt="Sunset gravel cycling" 
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <div className="aspect-square rounded-lg overflow-hidden">
+                  <img 
+                    src={paragliding} 
+                    alt="Paragliding adventure" 
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <div className="aspect-square rounded-lg overflow-hidden">
+                  <img 
+                    src={travel} 
+                    alt="Travel adventures" 
+                    className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
               </div>
             </CardContent>
           </Card>

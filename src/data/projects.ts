@@ -1,4 +1,5 @@
 // Import LiDAR project images
+import lidarOutput from "@/assets/projects/lidar-esp32/LiDAROutput.jpg";
 import lidarPerfboard from "@/assets/projects/lidar-esp32/perfBoardMotDriver.jpg";
 import lidarBreadboard from "@/assets/projects/lidar-esp32/breadboardCircuit.jpg";
 import lidarSchematic from "@/assets/projects/lidar-esp32/schematic.png";
@@ -111,8 +112,9 @@ export const projects: Project[] = [
     fullDescription: "This project is an extension of the LDS02RR library, developed to enable the use of cheap LiDAR sensors from robot vacuums in robotics projects. It provides a complete solution for interfacing with the Xiaomi LDS02RR LiDAR sensor using an ESP32 microcontroller, including motor control and real-time data visualization.\n\nThe hardware consists of an ESP32 microcontroller connected to the LDS02RR LiDAR sensor via UART, with a custom motor driver circuit built on perfboard to enable precise control of the LiDAR motor. The system reads 360-degree scan data, outputs scan points with angle and distance measurements, features configurable scan frequency (set to 5 Hz), and includes debug options for missed angles and packet inspection. A real-time data processing and plotting script in Processing enables live visualization of the LiDAR data.",
     category: "personal",
     tags: ["ESP32", "LiDAR", "Embedded Systems", "PWM", "UART", "Arduino", "Sensor Integration"],
-    imageUrl: lidarPerfboard,
+    imageUrl: lidarOutput,
     images: [
+      lidarOutput,
       lidarPerfboard,
       lidarBreadboard,
       lidarSchematic,

@@ -7,7 +7,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getProjectById } from "@/data/projects";
 import { ModelViewer, LoadingFallback } from "@/components/ModelViewer";
-import { Suspense } from "react";
+import { Suspense, useState, useEffect } from "react";
+import { cn } from "@/lib/utils";
 import {
   Carousel,
   CarouselContent,
@@ -19,6 +20,7 @@ import {
 const ProjectDetail = () => {
   const { category, id } = useParams();
   const project = getProjectById(id || "");
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   if (!project) {
     return (
@@ -95,7 +97,16 @@ const ProjectDetail = () => {
           {project.images && project.images.length > 0 && (
             <Card className="mb-8 overflow-hidden">
               <CardContent className="p-0">
-                <Carousel className="w-full">
+                <Carousel 
+                  className="w-full" 
+                  setApi={(api) => {
+                    if (!api) return;
+                    
+                    api.on('select', () => {
+                      setCurrentSlide(api.selectedScrollSnap());
+                    });
+                  }}
+                >
                   <CarouselContent>
                     {project.images.map((image, index) => (
                       <CarouselItem key={index}>
@@ -116,6 +127,30 @@ const ProjectDetail = () => {
                     </>
                   )}
                 </Carousel>
+                {/* Carousel Indicators */}
+                {project.images.length > 1 && (
+                  <div className="flex justify-center gap-2 py-4">
+                    {project.images.map((_, index) => (
+                      <button
+                        key={index}
+                        onClick={() => {
+                          const api = document.querySelector('[role="region"]');
+                          if (api) {
+                            const carousel = api as any;
+                            carousel.__embla?.scrollTo(index);
+                          }
+                        }}
+                        className={cn(
+                          "h-2 rounded-full transition-all",
+                          currentSlide === index 
+                            ? "w-8 bg-primary" 
+                            : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
+                        )}
+                        aria-label={`Go to slide ${index + 1}`}
+                      />
+                    ))}
+                  </div>
+                )}
               </CardContent>
             </Card>
           )}

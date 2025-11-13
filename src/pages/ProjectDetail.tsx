@@ -99,11 +99,11 @@ const ProjectDetail = () => {
                   <CarouselContent>
                     {project.images.map((image, index) => (
                       <CarouselItem key={index}>
-                        <div className="relative aspect-video bg-muted">
+                        <div className="relative aspect-video bg-muted flex items-center justify-center">
                           <img
                             src={image}
                             alt={`${project.title} - Image ${index + 1}`}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                           />
                         </div>
                       </CarouselItem>

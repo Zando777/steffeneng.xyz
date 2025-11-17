@@ -59,7 +59,8 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/6DOF AMR Test Platform/images/4.webp",
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/6DOF AMR Test Platform/images/5.jpg",
     ],
-    cadModelUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/6DOF AMR Test Platform/cad/6DOF AMR Test Platform.obj",
+    // cadModelUrl temporarily disabled due to loading issues
+    // cadModelUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/6DOF AMR Test Platform/cad/6DOF AMR Test Platform.obj",
   },
   {
     id: "rl-solar-heating",

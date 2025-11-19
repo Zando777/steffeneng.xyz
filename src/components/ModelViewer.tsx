@@ -1,6 +1,6 @@
+import React, { Suspense, useState } from "react";
 import { Canvas, useLoader } from "@react-three/fiber";
 import { OrbitControls, Stage } from "@react-three/drei";
-import { Suspense, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Loader2, AlertCircle } from "lucide-react";
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
@@ -125,7 +125,5 @@ const LoadingFallback = () => (
     </CardContent>
   </Card>
 );
-
-import React from "react";
 
 export { ModelViewer, LoadingFallback };

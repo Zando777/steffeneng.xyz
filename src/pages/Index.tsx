@@ -23,7 +23,7 @@ const Index = () => {
             
             <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight">
               <span className="text-foreground">Alex</span>{" "}
-              <span className="text-primary">Thompson</span>
+              <span className="text-primary">Steffen</span>
             </h1>
             
             <p className="text-xl sm:text-2xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">

@@ -132,10 +132,11 @@ const About = () => {
                 <GraduationCap className="h-6 w-6 text-primary" />
                 <h2 className="text-2xl font-bold">Education</h2>
               </div>
-              <div className="space-y-6">
-                <div>
+              <div className="space-y-8">
+                {/* University of Sheffield */}
+                <div className="border-l-2 border-primary pl-6">
                   <h3 className="text-xl font-semibold mb-2">First Class Honours - Mechatronics & Robotics Engineering</h3>
-                  <p className="text-muted-foreground mb-4">University of Sheffield (Russell Group) | 2019-2023</p>
+                  <p className="text-muted-foreground mb-4">University of Sheffield (Russell Group) | Sheffield, England | 2019-2023</p>
                   
                   <div className="space-y-4">
                     <div>
@@ -179,6 +180,42 @@ const About = () => {
                         Participated in and played lead roles in several student-led projects, demonstrating 
                         collaborative engineering, project management, and technical leadership skills.
                       </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* University of Western Australia */}
+                <div className="border-l-2 border-primary pl-6">
+                  <h3 className="text-xl font-semibold mb-2">Exchange Program</h3>
+                  <p className="text-muted-foreground mb-4">University of Western Australia | Perth, Australia</p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
+                      <ul className="space-y-1 text-muted-foreground">
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>[Grade]% - [Subject Name]</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Bangkok Patana School */}
+                <div className="border-l-2 border-primary pl-6">
+                  <h3 className="text-xl font-semibold mb-2">Secondary Education</h3>
+                  <p className="text-muted-foreground mb-4">Bangkok Patana School | Bangkok, Thailand</p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
+                      <ul className="space-y-1 text-muted-foreground">
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>[Grade]% - [Subject Name]</span>
+                        </li>
+                      </ul>
                     </div>
                   </div>
                 </div>

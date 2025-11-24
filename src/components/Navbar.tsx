@@ -23,7 +23,7 @@ const Navbar = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <Link to="/" className="text-xl font-bold text-primary hover:opacity-80 transition-opacity">
-            Alex Thompson
+            Alex Steffen
           </Link>
 
           {/* Desktop Navigation */}

@@ -125,6 +125,98 @@ const About = () => {
             </CardContent>
           </Card>
 
+          {/* Education */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <GraduationCap className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">Education</h2>
+              </div>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="text-xl font-semibold mb-2">First Class Honours - Mechatronics & Robotics Engineering</h3>
+                  <p className="text-muted-foreground mb-4">University of Sheffield (Russell Group) | 2019-2023</p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
+                      <ul className="space-y-1 text-muted-foreground">
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>95% - Advanced Robotics</span>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>92% - Machine Learning & Adaptive Intelligence</span>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>90% - Control Systems</span>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>88% - Computer Vision</span>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-primary mr-2">•</span>
+                          <span>85% - Embedded Systems Design</span>
+                        </li>
+                      </ul>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-2">Dissertation:</h4>
+                      <p className="text-muted-foreground">
+                        Completed under the supervision of <span className="font-medium text-foreground">Prof. Ashutosh Tiwari</span> in 
+                        collaboration with the <span className="font-medium text-foreground">Advanced Manufacturing Research Centre (AMRC)</span>, 
+                        <span className="font-medium text-foreground"> Airbus</span>, and the <span className="font-medium text-foreground">Sheffield Robotics Lab</span>.
+                      </p>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold text-foreground mb-2">Leadership & Projects:</h4>
+                      <p className="text-muted-foreground">
+                        Participated in and played lead roles in several student-led projects, demonstrating 
+                        collaborative engineering, project management, and technical leadership skills.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* References & Endorsements */}
+          <Card className="animate-fade-in">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-3 mb-6">
+                <Award className="h-6 w-6 text-primary" />
+                <h2 className="text-2xl font-bold">References & Endorsements</h2>
+              </div>
+              <div className="space-y-6">
+                <p className="text-muted-foreground italic">
+                  Professional references and recommendations available upon request.
+                </p>
+                {/* Placeholder structure - to be populated */}
+                {/* 
+                <div className="border-l-4 border-primary pl-4 py-2">
+                  <p className="text-muted-foreground italic mb-3">
+                    "Quote about Alex from professor or employer..."
+                  </p>
+                  <div className="space-y-1">
+                    <p className="font-semibold text-foreground">Professor Name</p>
+                    <p className="text-sm text-muted-foreground">Position/Title</p>
+                    <div className="flex gap-3 mt-2">
+                      <a href="#" className="text-primary hover:underline text-sm">LinkedIn Profile</a>
+                      <a href="#" className="text-primary hover:underline text-sm">Letter of Recommendation</a>
+                    </div>
+                  </div>
+                </div>
+                */}
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Skills & Competencies */}
           <Card className="animate-fade-in">
             <CardContent className="p-8">

@@ -4,6 +4,21 @@ import lidarPerfboard from "@/assets/projects/lidar-esp32/perfBoardMotDriver.jpg
 import lidarBreadboard from "@/assets/projects/lidar-esp32/breadboardCircuit.jpg";
 import lidarSchematic from "@/assets/projects/lidar-esp32/schematic.png";
 
+// Import ESP-NOW Controller project images
+import espNowImg8160 from "@/assets/projects/esp-now-controller/IMG_8160.jpg";
+import espNowImg8159 from "@/assets/projects/esp-now-controller/IMG_8159.jpg";
+import espNowImg8156 from "@/assets/projects/esp-now-controller/IMG_8156.jpg";
+import espNowImg8153 from "@/assets/projects/esp-now-controller/IMG_8153.jpg";
+import espNowImg8150 from "@/assets/projects/esp-now-controller/IMG_8150.jpg";
+import espNowImg8148 from "@/assets/projects/esp-now-controller/IMG_8148.jpg";
+import espNowCad1 from "@/assets/projects/esp-now-controller/CAD1.png";
+import espNowCad2 from "@/assets/projects/esp-now-controller/CAD2.png";
+import espNowCad3 from "@/assets/projects/esp-now-controller/CAD3.png";
+import espNowCad4 from "@/assets/projects/esp-now-controller/CAD4.png";
+import espNowCad5 from "@/assets/projects/esp-now-controller/CAD5.png";
+import espNowCad6 from "@/assets/projects/esp-now-controller/CAD6.png";
+import espNowCad7 from "@/assets/projects/esp-now-controller/CAD7.png";
+
 export interface Project {
   id: string;
   title: string;
@@ -133,11 +148,21 @@ export const projects: Project[] = [
     fullDescription: "A compact, battery-powered remote controller based on the ESP32-C3 microcontroller, featuring ESP-NOW wireless communication for controlling robots and other devices. This project was completed as a 1-day build, including circuit design, 3D-printed housing, programming, and assembly.\n\nThe controller features dual analog joysticks with full-range calibration, a 0.96\" OLED display providing real-time visual feedback with graphical bar indicators, and ESP-NOW communication enabling direct device-to-device wireless communication without requiring a WiFi network. It's powered by an 18650 rechargeable lithium-ion battery with efficient power management and features an automated joystick calibration system with persistent storage.\n\nThe ergonomic 3D-printed housing enables comfortable handheld operation, making it ideal for robotics projects requiring wireless control.",
     category: "personal",
     tags: ["ESP32-C3", "ESP-NOW", "Wireless", "OLED", "3D Printing", "IoT", "Battery Power", "Controller"],
-    imageUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/ESP-NOW-Controller/IMG_8160.jpg",
+    imageUrl: espNowImg8160,
     images: [
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/ESP-NOW-Controller/IMG_8160.jpg",
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/ESP-NOW-Controller/controller_front.jpg",
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/ESP-NOW-Controller/controller_back.jpg",
+      espNowImg8160,
+      espNowImg8159,
+      espNowImg8156,
+      espNowImg8153,
+      espNowImg8150,
+      espNowImg8148,
+      espNowCad1,
+      espNowCad2,
+      espNowCad3,
+      espNowCad4,
+      espNowCad5,
+      espNowCad6,
+      espNowCad7,
     ],
     githubUrl: "https://github.com/Zando777/ESP-NOW-Controller",
   },

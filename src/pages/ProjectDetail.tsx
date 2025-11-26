@@ -7,7 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { getProjectById } from "@/data/projects";
 import { ModelViewer, LoadingFallback } from "@/components/ModelViewer";
-import { Suspense, useState, useEffect } from "react";
+import { Suspense, useState, useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import {
   Carousel,
@@ -15,12 +15,40 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 const ProjectDetail = () => {
   const { category, id } = useParams();
   const project = getProjectById(id || "");
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [api, setApi] = useState<CarouselApi>();
+
+  // Create fresh autoplay plugin for each project - start paused, then play after images load
+  const autoplayPlugin = useMemo(
+    () => Autoplay({ delay: 3000, stopOnInteraction: true, stopOnMouseEnter: true, playOnInit: false }),
+    [id]
+  );
+
+  useEffect(() => {
+    setCurrentSlide(0);
+  }, [id]);
+
+  useEffect(() => {
+    if (!api) return;
+
+    api.on("select", () => {
+      setCurrentSlide(api.selectedScrollSnap());
+    });
+
+    // Start autoplay after a delay to allow images to load
+    const timer = setTimeout(() => {
+      autoplayPlugin.play();
+    }, 500);
+
+    return () => clearTimeout(timer);
+  }, [api, autoplayPlugin]);
 
   if (!project) {
     return (
@@ -97,14 +125,13 @@ const ProjectDetail = () => {
           {project.images && project.images.length > 0 && (
             <Card className="mb-8 overflow-hidden">
               <CardContent className="p-0">
-                <Carousel 
-                  className="w-full" 
-                  setApi={(api) => {
-                    if (!api) return;
-                    
-                    api.on('select', () => {
-                      setCurrentSlide(api.selectedScrollSnap());
-                    });
+                <Carousel
+                  key={id}
+                  className="w-full"
+                  setApi={setApi}
+                  plugins={[autoplayPlugin]}
+                  opts={{
+                    loop: true,
                   }}
                 >
                   <CarouselContent>
@@ -133,17 +160,11 @@ const ProjectDetail = () => {
                     {project.images.map((_, index) => (
                       <button
                         key={index}
-                        onClick={() => {
-                          const api = document.querySelector('[role="region"]');
-                          if (api) {
-                            const carousel = api as any;
-                            carousel.__embla?.scrollTo(index);
-                          }
-                        }}
+                        onClick={() => api?.scrollTo(index)}
                         className={cn(
                           "h-2 rounded-full transition-all",
-                          currentSlide === index 
-                            ? "w-8 bg-primary" 
+                          currentSlide === index
+                            ? "w-8 bg-primary"
                             : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/50"
                         )}
                         aria-label={`Go to slide ${index + 1}`}

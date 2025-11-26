@@ -15,6 +15,10 @@ export interface Project {
   images: string[];
   githubUrl?: string;
   cadModelUrl?: string;
+  externalLinks?: {
+    title: string;
+    url: string;
+  }[];
   detailedSections?: {
     title: string;
     content: string;
@@ -189,6 +193,10 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/MMRs for Aerostructure Transportation/images/13.png",
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/MMRs for Aerostructure Transportation/images/14 copy.jpg",
     ],
+    externalLinks: [
+      { title: "AMRC", url: "https://www.amrc.co.uk/" },
+      { title: "Airbus", url: "https://www.airbus.com/en" },
+    ],
   },
   {
     id: "project-falcon",
@@ -211,6 +219,9 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Project Falcon - Student Led Project/images/IMG_8131 .jpg",
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Project Falcon - Student Led Project/images/Picture1.jpg",
     ],
+    externalLinks: [
+      { title: "Patent GB2554977", url: "https://www.search-for-intellectual-property.service.gov.uk/GB2554977" },
+    ],
   },
   
   // Professional Projects
@@ -230,6 +241,9 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - CNC Gauss Probe/images/5.png",
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - CNC Gauss Probe/images/6.png",
     ],
+    externalLinks: [
+      { title: "Magnomatics", url: "https://www.magnomatics.com/" },
+    ],
   },
   {
     id: "magnomatics-wire-tensioner",
@@ -248,6 +262,9 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - Wire Tensioning RIg/images/6.png",
     ],
     cadModelUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - Wire Tensioning RIg/cad/Roller tensioner system v7.obj",
+    externalLinks: [
+      { title: "Magnomatics", url: "https://www.magnomatics.com/" },
+    ],
   },
   {
     id: "magnomatics-rvdt",
@@ -263,6 +280,9 @@ export const projects: Project[] = [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - RVDT Circuit design/images/3.jpg",
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/Magnomatics - RVDT Circuit design/images/4.jpg",
     ],
+    externalLinks: [
+      { title: "Magnomatics", url: "https://www.magnomatics.com/" },
+    ],
   },
   {
     id: "aesseal-ocr-automation",
@@ -274,6 +294,9 @@ export const projects: Project[] = [
     imageUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/AESSEAL - OCR PDM & SRM Automation/images/1.jpg",
     images: [
       "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/AESSEAL - OCR PDM & SRM Automation/images/1.jpg",
+    ],
+    externalLinks: [
+      { title: "AESSEAL", url: "https://www.aesseal.com/en/" },
     ],
   },
 ];

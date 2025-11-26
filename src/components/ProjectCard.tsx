@@ -1,7 +1,7 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 
 interface ProjectCardProps {
@@ -11,9 +11,10 @@ interface ProjectCardProps {
   tags: string[];
   imageUrl: string;
   category: string;
+  externalLinks?: { title: string; url: string }[];
 }
 
-const ProjectCard = ({ id, title, description, tags, imageUrl, category }: ProjectCardProps) => {
+const ProjectCard = ({ id, title, description, tags, imageUrl, category, externalLinks }: ProjectCardProps) => {
   return (
     <Card className="group overflow-hidden hover:shadow-lg-custom transition-all duration-300 hover:-translate-y-1 bg-gradient-card border-border">
       <div className="relative overflow-hidden h-48 bg-muted">
@@ -33,13 +34,29 @@ const ProjectCard = ({ id, title, description, tags, imageUrl, category }: Proje
         <p className="text-muted-foreground text-sm line-clamp-3 mb-4">
           {description}
         </p>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mb-3">
           {tags.slice(0, 4).map((tag, index) => (
             <Badge key={index} variant="secondary" className="text-xs">
               {tag}
             </Badge>
           ))}
         </div>
+        {externalLinks && externalLinks.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {externalLinks.map((link, index) => (
+              <a
+                key={index}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs text-primary hover:underline"
+              >
+                {link.title}
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            ))}
+          </div>
+        )}
       </CardContent>
       <CardFooter>
         <Link to={`/project/${category}/${id}`} className="w-full">

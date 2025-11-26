@@ -78,12 +78,13 @@ const Projects = () => {
                 {professionalProjects.map((project) => (
                   <ProjectCard
                     key={project.id}
-                    id={project.id}
-                    title={project.title}
-                    description={project.shortDescription}
-                    tags={project.tags}
-                    imageUrl={project.imageUrl}
-                    category={project.category}
+                  id={project.id}
+                  title={project.title}
+                  description={project.shortDescription}
+                  tags={project.tags}
+                  imageUrl={project.imageUrl}
+                  category={project.category}
+                  externalLinks={project.externalLinks}
                   />
                 ))}
               </div>

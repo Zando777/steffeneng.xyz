@@ -52,25 +52,6 @@ const Index = () => {
                 </Button>
               </Link>
             </div>
-            
-            {/* Quick Stats */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-12 max-w-3xl mx-auto">
-              <div className="flex flex-col items-center p-6 rounded-lg bg-card border border-border hover:shadow-lg-custom transition-all">
-                <Code2 className="h-8 w-8 text-primary mb-3" />
-                <div className="text-3xl font-bold text-foreground">6+</div>
-                <div className="text-sm text-muted-foreground">Personal Projects</div>
-              </div>
-              <div className="flex flex-col items-center p-6 rounded-lg bg-card border border-border hover:shadow-lg-custom transition-all">
-                <Rocket className="h-8 w-8 text-primary mb-3" />
-                <div className="text-3xl font-bold text-foreground">4+</div>
-                <div className="text-sm text-muted-foreground">Professional Projects</div>
-              </div>
-              <div className="flex flex-col items-center p-6 rounded-lg bg-card border border-border hover:shadow-lg-custom transition-all">
-                <Cpu className="h-8 w-8 text-primary mb-3" />
-                <div className="text-3xl font-bold text-foreground">15+</div>
-                <div className="text-sm text-muted-foreground">Technical Skills</div>
-              </div>
-            </div>
           </div>
         </div>
       </section>

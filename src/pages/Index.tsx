@@ -3,6 +3,7 @@ import { ArrowRight, Code2, Cpu, Rocket } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import profileImage from "@/assets/profile.jpg";
 
 const Index = () => {
   return (
@@ -16,6 +17,14 @@ const Index = () => {
         
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
           <div className="max-w-4xl mx-auto text-center space-y-8 animate-fade-in">
+            <div className="flex justify-center mb-6">
+              <img 
+                src={profileImage} 
+                alt="Alex Steffen" 
+                className="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-primary/20 shadow-lg-custom"
+              />
+            </div>
+            
             <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
               <Cpu className="h-4 w-4" />
               <span>Mechatronics & Robotics Engineer</span>

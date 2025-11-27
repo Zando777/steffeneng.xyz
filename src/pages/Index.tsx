@@ -21,7 +21,7 @@ const Index = () => {
               <img 
                 src={profileImage} 
                 alt="Alex Steffen" 
-                className="w-48 h-48 sm:w-60 sm:h-60 rounded-full object-cover border-4 border-primary/20 shadow-lg-custom"
+                className="w-60 h-60 sm:w-72 sm:h-72 rounded-full object-cover border-4 border-primary/20 shadow-lg-custom"
               />
             </div>
             

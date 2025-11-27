@@ -19,6 +19,11 @@ import espNowCad5 from "@/assets/projects/esp-now-controller/CAD5.png";
 import espNowCad6 from "@/assets/projects/esp-now-controller/CAD6.png";
 import espNowCad7 from "@/assets/projects/esp-now-controller/CAD7.png";
 
+// Import IoT Alexa Auto-blinds project images
+import autoblinds1 from "@/assets/projects/iot-alexa-blinds/Autoblinds1.png";
+import autoblinds2 from "@/assets/projects/iot-alexa-blinds/Autoblinds2.png";
+import autoblindsWiring from "@/assets/projects/iot-alexa-blinds/esp32-drv8825-stepper-motor-driver-wiring-diagram.png";
+
 export interface Project {
   id: string;
   title: string;
@@ -118,11 +123,11 @@ export const projects: Project[] = [
     fullDescription: "While studying in England, I noticed how much of a difference sunlight made to my daily routine and wanted a way to optimize natural light in my room. This led me to design and build an ESP32-based smart blind actuator that could intelligently open and close my blinds. The system interfaced with my smart lighting setup to ensure my room was always lit when I was home, allowed me to close blinds remotely if I had forgotten, and ensured I woke up with natural light whenever possible.\n\nThe device used a geared stepper motor mechanically coupled to the blinds, replacing one of the existing mounts and the pull chain. An ESP32 microcontroller managed control logic and integrated with Amazon Alexa, enabling scheduling, voice control, and full integration into my home automation system.\n\nThis project combined mechanical design, embedded programming, and IoT integration, resulting in a practical device that enhanced everyday comfort through small-scale automation.",
     category: "personal",
     tags: ["ESP32", "IoT", "Alexa", "Home Automation", "Stepper Motor", "Smart Home", "3D Printing"],
-    imageUrl: "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/IoT Alexa Auto-blinds/images/Autoblinds1.png",
+    imageUrl: autoblinds1,
     images: [
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/IoT Alexa Auto-blinds/images/Autoblinds1.png",
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/IoT Alexa Auto-blinds/images/Autoblinds2.png",
-      "https://pub-e79ea034232e424ab9bd06e06778fe67.r2.dev/IoT Alexa Auto-blinds/images/esp32-drv8825-stepper-motor-driver-wiring-diagram.png",
+      autoblinds1,
+      autoblinds2,
+      autoblindsWiring,
     ],
   },
   {

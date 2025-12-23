@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Cpu, Activity, Cog } from "lucide-react";
+import { ArrowRight, Cpu } from "lucide-react";
 import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -7,9 +7,6 @@ import NeuralNetworkCanvas from "@/components/NeuralNetworkCanvas";
 import FloatingElements from "@/components/FloatingElements";
 import TypingText from "@/components/TypingText";
 import CircuitPattern from "@/components/CircuitPattern";
-import RobotArmIK from "@/components/RobotArmIK";
-import DoublePendulum from "@/components/DoublePendulum";
-import { Card, CardContent } from "@/components/ui/card";
 import profileImage from "@/assets/profile.jpg";
 
 const taglines = [
@@ -81,70 +78,6 @@ const Index = () => {
                 </Button>
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Interactive Simulations Preview */}
-      <section className="relative py-20 bg-background/80 backdrop-blur-sm">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium mb-4">
-              <Activity className="h-4 w-4" />
-              <span>Interactive Demos</span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold mb-4">
-              <span className="text-foreground">Dynamical Systems &</span>{" "}
-              <span className="text-primary">Control Theory</span>
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
-              Explore the mathematics behind robotics through real-time simulations
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-5xl mx-auto mb-8">
-            <Card className="overflow-hidden border-primary/10 hover:border-primary/30 transition-all group">
-              <CardContent className="p-0">
-                <div className="p-4 flex items-center gap-3 border-b border-primary/10">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Cog className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Inverse Kinematics</h3>
-                    <p className="text-sm text-muted-foreground">FABRIK algorithm - move mouse to control</p>
-                  </div>
-                </div>
-                <div className="h-[280px]">
-                  <RobotArmIK />
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="overflow-hidden border-primary/10 hover:border-primary/30 transition-all group">
-              <CardContent className="p-0">
-                <div className="p-4 flex items-center gap-3 border-b border-primary/10">
-                  <div className="p-2 rounded-lg bg-primary/10">
-                    <Activity className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Chaotic Dynamics</h3>
-                    <p className="text-sm text-muted-foreground">Double pendulum - sensitive dependence</p>
-                  </div>
-                </div>
-                <div className="h-[280px]">
-                  <DoublePendulum />
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="text-center">
-            <Link to="/simulations">
-              <Button size="lg" variant="outline" className="group hover:scale-105 transition-transform">
-                Explore All Simulations
-                <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </Button>
-            </Link>
           </div>
         </div>
       </section>

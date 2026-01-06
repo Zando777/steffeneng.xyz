@@ -8,7 +8,8 @@
     "build": "vite build",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "vite build && aws s3 sync dist/ s3://steffeneng.xyz --delete --profile AlexSteffen"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

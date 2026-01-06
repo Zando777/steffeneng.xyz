@@ -1,73 +1,196 @@
-# Welcome to your Lovable project
+# Alex Builds Beyond - Personal Portfolio
 
-## Project info
+Personal portfolio website hosted on AWS S3 with Cloudflare CDN.
 
-**URL**: https://lovable.dev/projects/4bb41237-81fd-4182-a0c1-f1f5b1d7af65
+**Live site:** https://steffeneng.xyz
 
-## How can I edit this code?
+## Tech Stack
 
-There are several ways of editing your application.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn-ui
+- **Hosting:** AWS S3 (static website hosting)
+- **CDN/DNS/SSL:** Cloudflare (free tier)
+- **Domain Registrar:** Namecheap
 
-**Use Lovable**
+## Hosting Architecture
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/4bb41237-81fd-4182-a0c1-f1f5b1d7af65) and start prompting.
+```
+User Request
+     |
+     v
+Cloudflare (DNS + CDN + SSL)
+     |
+     v (HTTP)
+AWS S3 Static Website
+(steffeneng.xyz bucket)
+```
 
-Changes made via Lovable will be committed automatically to this repo.
+### How It Works
 
-**Use your preferred IDE**
+1. **Cloudflare** handles DNS resolution, SSL termination, and CDN caching
+2. **S3** serves the static files (HTML, CSS, JS, images)
+3. SSL mode is set to **Flexible** (HTTPS user-to-Cloudflare, HTTP Cloudflare-to-S3)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Development
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Prerequisites
 
-Follow these steps:
+- Node.js & npm
+- AWS CLI configured with `AlexSteffen` profile
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+### Local Development
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+```bash
+# Install dependencies
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start dev server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+### Deployment
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Deploy changes to production:
 
-**Use GitHub Codespaces**
+```bash
+npm run deploy
+```
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+This command:
+1. Builds the project (`vite build`)
+2. Syncs the `dist/` folder to S3
 
-## What technologies are used for this project?
+### Manual Deployment
 
-This project is built with:
+If you need to deploy manually:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```bash
+# Build
+npm run build
 
-## How can I deploy this project?
+# Sync to S3
+aws s3 sync dist/ s3://steffeneng.xyz --delete --profile AlexSteffen
+```
 
-Simply open [Lovable](https://lovable.dev/projects/4bb41237-81fd-4182-a0c1-f1f5b1d7af65) and click on Share -> Publish.
+## AWS Configuration
 
-## Can I connect a custom domain to my Lovable project?
+### S3 Bucket Details
 
-Yes, you can!
+- **Bucket name:** `steffeneng.xyz`
+- **Region:** `ap-southeast-2` (Sydney)
+- **AWS Account:** `890742564698` (AlexSteffen profile)
+- **Website endpoint:** `http://steffeneng.xyz.s3-website-ap-southeast-2.amazonaws.com`
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+### S3 Bucket Settings
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- Static website hosting: Enabled
+- Index document: `index.html`
+- Error document: `index.html` (for SPA routing)
+- Public access: Enabled
+- Bucket policy: Public read for all objects
+
+### Bucket Policy
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PublicReadGetObject",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::steffeneng.xyz/*"
+    }
+  ]
+}
+```
+
+## Cloudflare Configuration
+
+### DNS Records
+
+| Type  | Name | Content | Proxy |
+|-------|------|---------|-------|
+| CNAME | @    | steffeneng.xyz.s3-website-ap-southeast-2.amazonaws.com | Proxied |
+| CNAME | www  | steffeneng.xyz | Proxied |
+| MX    | @    | (Namecheap email forwarding records) | DNS only |
+| TXT   | @    | SPF record for email | DNS only |
+
+### SSL/TLS Settings
+
+- **Encryption mode:** Flexible
+- **Always Use HTTPS:** Recommended to enable
+- **Automatic HTTPS Rewrites:** Recommended to enable
+
+### Nameservers
+
+Domain nameservers (configured at Namecheap):
+- `teresa.ns.cloudflare.com`
+- `toby.ns.cloudflare.com`
+
+## Costs
+
+This setup is **free**:
+
+| Service | Cost |
+|---------|------|
+| S3 Storage | Free tier (5GB) / ~$0.023/GB after |
+| S3 Requests | Free tier (20k GET/month) / minimal after |
+| Cloudflare | Free forever |
+| Domain | ~$1-10/year depending on TLD |
+
+For a personal portfolio, expect **under $1/month** after AWS free tier expires.
+
+## Troubleshooting
+
+### Site not loading / DNS errors
+
+1. Check Cloudflare DNS records are correct
+2. Verify nameservers at Namecheap point to Cloudflare
+3. Flush local DNS cache:
+   ```bash
+   sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
+   ```
+
+### 522 Connection Timed Out
+
+Cloudflare can't reach S3. Check:
+- SSL mode is set to **Flexible** (not Full)
+- S3 bucket website hosting is enabled
+- S3 bucket is publicly accessible
+
+### 404 NoSuchBucket
+
+CNAME is pointing to wrong bucket. Ensure target is:
+```
+steffeneng.xyz.s3-website-ap-southeast-2.amazonaws.com
+```
+
+### Changes not appearing
+
+1. Ensure you ran `npm run deploy`
+2. Clear Cloudflare cache: Caching > Configuration > Purge Everything
+3. Hard refresh browser (Cmd+Shift+R)
+
+## Useful Commands
+
+```bash
+# Check AWS CLI profile
+aws sts get-caller-identity --profile AlexSteffen
+
+# List bucket contents
+aws s3 ls s3://steffeneng.xyz --profile AlexSteffen
+
+# Test S3 endpoint directly
+curl -I http://steffeneng.xyz.s3-website-ap-southeast-2.amazonaws.com
+
+# Check DNS resolution
+dig steffeneng.xyz
+```
+
+## Future Improvements
+
+- [ ] Set up GitHub Actions for automatic deployment on push
+- [ ] Add Cloudflare Page Rules for caching optimisation
+- [ ] Configure custom error pages
+- [ ] Add Cloudflare Analytics

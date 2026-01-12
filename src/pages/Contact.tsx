@@ -157,8 +157,7 @@ const Contact = () => {
                 <CardContent className="p-6">
                   <h3 className="text-lg font-semibold mb-4">Open to Opportunities</h3>
                   <p className="text-muted-foreground text-sm leading-relaxed">
-                    I'm currently available for consulting work, contract positions, and 
-                    collaborative projects in robotics, mechatronics, and ML engineering. 
+                    I'm currently available for work.
                     Feel free to reach out if you have an interesting challenge to solve!
                   </p>
                 </CardContent>

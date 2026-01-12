@@ -26,6 +26,9 @@ const Projects = () => {
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Explore my work across personal innovations, academic collaborations, and professional engineering solutions
             </p>
+            <p className="text-sm text-muted-foreground/70 max-w-2xl mx-auto mt-4 italic">
+              Note: This is a subset of my projects - those I have photos of or am permitted to discuss. Some are currently in progress.
+            </p>
           </div>
 
           <Tabs value={activeTab} onValueChange={(value) => setActiveTab(value as Project["category"])} className="w-full">

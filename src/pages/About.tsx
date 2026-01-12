@@ -76,51 +76,49 @@ const About = () => {
             <CardContent className="p-8">
               <div className="flex items-center space-x-3 mb-6">
                 <Briefcase className="h-6 w-6 text-primary" />
-                <h2 className="text-2xl font-bold">Current Role</h2>
+                <h2 className="text-2xl font-bold">Current Roles</h2>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Contract Algorithm Engineer</h3>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Currently working as a Contract Algorithm Engineer developing full-stack ML and AWS pipelines 
-                for MedTech start-ups.
-              </p>
-              <div className="space-y-3">
-                <h4 className="font-semibold text-foreground">Key Responsibilities:</h4>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Designing and deploying machine learning and data analysis pipelines supporting 
-                    clinical decision-making and surgical guidance systems.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Architecting AWS-based platforms for real-time data ingestion, processing, 
-                    and model deployment.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Building scalable infrastructure integrating ML inference, dashboards, and APIs 
-                    for robotic and embedded systems.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Developing automated data collection and labelling pipelines for sensor and 
-                    camera data analysis.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Applying signal and image processing for sensor fusion, feature extraction, 
-                    and model training — transferable to robotics.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Collaborating cross-functionally with hardware, software, and clinical teams 
-                    to ensure reliable AI integration.</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="text-primary mr-2 mt-1">•</span>
-                    <span>Optimising algorithms for latency and robustness in safety-critical environments.</span>
-                  </li>
-                </ul>
+
+              <div className="space-y-8">
+                {/* Lubdub Technologies */}
+                <div className="border-l-2 border-primary pl-6">
+                  <h3 className="text-xl font-semibold mb-2">Embedded Systems & Signal Processing Engineer (Contract)</h3>
+                  <p className="text-muted-foreground mb-4">Lubdub Technologies | Perth, Australia | December 2025 – Present</p>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Developing firmware and signal processing systems for a wearable ECG device, including microcontroller firmware, analogue front-end configuration, and wireless data streaming.</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Implementing DSP algorithms along with electronics system optimisations to achieve usable signal acquisition from novel technology – bridging research and commercial application.</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Designing test fixtures and validation protocols from bench testing through to human subject trials.</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Contract Algorithm Engineer */}
+                <div className="border-l-2 border-primary pl-6">
+                  <h3 className="text-xl font-semibold mb-2">Algorithm Engineer</h3>
+                  <p className="text-muted-foreground mb-4">Dejbod AlgoDesign & PANACEA | Perth, Australia</p>
+                  <ul className="space-y-2 text-muted-foreground">
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Designing and deploying machine learning and data analysis pipelines supporting clinical decision-making and surgical guidance systems.</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Architecting AWS-based platforms for real-time data ingestion, processing, and model deployment.</span>
+                    </li>
+                    <li className="flex items-start">
+                      <span className="text-primary mr-2 mt-1">•</span>
+                      <span>Optimising algorithms for latency and robustness in safety-critical environments.</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -139,32 +137,6 @@ const About = () => {
                   <p className="text-muted-foreground mb-4">University of Sheffield (Russell Group) | Sheffield, England | 2019-2023</p>
                   
                   <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
-                      <ul className="space-y-1 text-muted-foreground">
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>95% - Advanced Robotics</span>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>92% - Machine Learning & Adaptive Intelligence</span>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>90% - Control Systems</span>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>88% - Computer Vision</span>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>85% - Embedded Systems Design</span>
-                        </li>
-                      </ul>
-                    </div>
-                    
                     <div>
                       <h4 className="font-semibold text-foreground mb-2">Dissertation:</h4>
                       <p className="text-muted-foreground">
@@ -186,38 +158,14 @@ const About = () => {
 
                 {/* University of Western Australia */}
                 <div className="border-l-2 border-primary pl-6">
-                  <h3 className="text-xl font-semibold mb-2">Exchange Program</h3>
-                  <p className="text-muted-foreground mb-4">University of Western Australia | Perth, Australia</p>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
-                      <ul className="space-y-1 text-muted-foreground">
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>[Grade]% - [Subject Name]</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+                  <h3 className="text-xl font-semibold mb-2">Semester Abroad</h3>
+                  <p className="text-muted-foreground mb-4">University of Western Australia | Perth, Australia | 2021</p>
                 </div>
 
                 {/* Bangkok Patana School */}
                 <div className="border-l-2 border-primary pl-6">
                   <h3 className="text-xl font-semibold mb-2">Secondary Education</h3>
                   <p className="text-muted-foreground mb-4">Bangkok Patana School | Bangkok, Thailand</p>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold text-foreground mb-2">Notable Grades:</h4>
-                      <ul className="space-y-1 text-muted-foreground">
-                        <li className="flex items-start">
-                          <span className="text-primary mr-2">•</span>
-                          <span>[Grade]% - [Subject Name]</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
                 </div>
               </div>
             </CardContent>

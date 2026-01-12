@@ -10,10 +10,7 @@ import CircuitPattern from "@/components/CircuitPattern";
 import profileImage from "@/assets/profile.jpg";
 
 const taglines = [
-  "Building intelligent systems at the intersection of robotics, software, and machine learning",
-  "Designing autonomous robots that perceive, think, and act",
-  "Engineering the future with embedded systems and AI",
-  "From sensors to algorithms - creating machines that learn",
+  "Welcome to my workshop!",
 ];
 
 const Index = () => {

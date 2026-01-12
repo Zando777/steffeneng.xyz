@@ -63,7 +63,7 @@ const About = () => {
                 change in the world.
               </p>
               <Button variant="outline" className="gap-2" asChild>
-                <a href="/cv-placeholder.pdf" download>
+                <a href="/Alexander_Steffen_CV.pdf" download>
                   <Download className="h-4 w-4" />
                   Download CV
                 </a>
